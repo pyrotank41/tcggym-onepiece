@@ -34,7 +34,7 @@ The [timing and visibility tests](https://github.com/pyrotank41/tcggym/blob/main
 ## Limits and practice choices
 
 - A printed Counter adds power to the current defender, including a Blocker after a redirect. The general Q&A (page 3, question 6) allows a wider choice of recipients. Counter Events use their own targeting rules. See the [Counter tests](https://github.com/pyrotank41/tcggym/blob/main/crates/tcggym-engine/src/tests_w2h.rs).
-- The included format doesn't track tournament legality changes. Check the applicable event rules separately.
+- Use a dated Standard format to check bans. Check block eligibility and reprints separately.
 - To bound a practice game, the pack caps actions at 400 per turn and sets a 200-turn limit with Life as the tiebreak. The engine can also stop a loop at its effect-step limit.
 - Passing these scenarios doesn't establish how every card interaction works. Version 0.1.0 is early. If a ruling looks wrong, [report the turn](https://github.com/pyrotank41/tcggym-onepiece/issues) with the rule set version, cards, choices and expected result.
 

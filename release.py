@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import tarfile
 
 os.chdir(Path(__file__).resolve().parent)
 parser = argparse.ArgumentParser()
@@ -27,8 +28,14 @@ subprocess.run(["git", "-c", "tar.umask=0022", "archive", "--format=tar", "-o", 
 digest = hashlib.sha256(archive.read_bytes()).hexdigest()
 (out / (archive.name + ".sha256")).write_text(f"{digest}  {archive.name}\n")
 print(archive, digest)
+# Match the app's normalized contents digest for offline upgrades.
+with tarfile.open(archive) as tar:
+    files = sorted((m.name.removeprefix("test-cards/"), tar.extractfile(m).read().decode())
+                   for m in tar if m.isfile() and m.name.endswith(".json"))
+contents = json.dumps(files, separators=(",", ":"), ensure_ascii=False).encode()
+print("bundled_sha256", v, hashlib.sha256(contents).hexdigest())
 if args.sign:
-    if not args.notes or not 1 <= len(args.notes.strip()) <= 160 or "\n" in args.notes:
+    if not args.notes or not 1 <= len(args.notes.strip()) <= 160 or not args.notes.isprintable():
         parser.error("Supply --notes with up to 160 characters.")
     release = dict(id=m["pack_id"], version=v, min_engine=m["min_engine"], sha256=digest,
                    url=f"https://github.com/pyrotank41/tcggym-onepiece/releases/download/v{v}/{archive.name}",
