@@ -1,0 +1,19 @@
+{
+  "id": "TC-R01",
+  "name": "Dockhand",
+  "kind": "character",
+  "stats": {
+    "cost": 1,
+    "power": 2000,
+    "counter": 1000
+  },
+  "colors": [
+    "red",
+    "green"
+  ],
+  "traits": [
+    "Crew"
+  ],
+  "text": "Vanilla body with a counter value.",
+  "verified": null
+}

@@ -1,0 +1,19 @@
+{
+  "id": "TC-R04",
+  "name": "Twin Fang",
+  "kind": "character",
+  "stats": {
+    "cost": 4,
+    "power": 5000
+  },
+  "colors": [
+    "red",
+    "green"
+  ],
+  "traits": [],
+  "flags": [
+    "double-attack"
+  ],
+  "text": "Double attack.",
+  "verified": null
+}

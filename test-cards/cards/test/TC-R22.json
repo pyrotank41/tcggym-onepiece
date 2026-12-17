@@ -1,0 +1,19 @@
+{
+  "id": "TC-R22",
+  "name": "Wayfarer",
+  "kind": "character",
+  "stats": {
+    "cost": 2,
+    "power": 3000,
+    "counter": 1000
+  },
+  "colors": [
+    "red",
+    "green"
+  ],
+  "traits": [
+    "Wanderer"
+  ],
+  "text": "Vanilla Wanderer.",
+  "verified": null
+}

@@ -1,0 +1,19 @@
+{
+  "id": "TC-R10",
+  "name": "Ironclad",
+  "kind": "character",
+  "stats": {
+    "cost": 3,
+    "power": 4000
+  },
+  "colors": [
+    "red",
+    "green"
+  ],
+  "traits": [],
+  "flags": [
+    "cannot-be-koed-by-effects"
+  ],
+  "text": "Cannot be K.O.'d by effects.",
+  "verified": null
+}

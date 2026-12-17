@@ -1,0 +1,19 @@
+{
+  "id": "TC-R05",
+  "name": "Reaper",
+  "kind": "character",
+  "stats": {
+    "cost": 4,
+    "power": 4000
+  },
+  "colors": [
+    "red",
+    "green"
+  ],
+  "traits": [],
+  "flags": [
+    "banish"
+  ],
+  "text": "Banish.",
+  "verified": null
+}

@@ -1,0 +1,19 @@
+{
+  "id": "TC-R03",
+  "name": "Dash Runner",
+  "kind": "character",
+  "stats": {
+    "cost": 2,
+    "power": 3000
+  },
+  "colors": [
+    "red",
+    "green"
+  ],
+  "traits": [],
+  "flags": [
+    "rush"
+  ],
+  "text": "Rush.",
+  "verified": null
+}
