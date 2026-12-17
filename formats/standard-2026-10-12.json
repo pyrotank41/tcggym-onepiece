@@ -1,7 +1,10 @@
 {
   "id": "standard-2026-10-12",
+  "name": "Standard Regulation",
   "version": "2026-10-12",
   "effective_on": "2026-10-12",
+  "legal_blocks": ["2", "3", "4", "5", "X"],
+  "rotated_on": { "1": "2026-04-01" },
   "partial_catalog": true,
   "banned": ["OP06-047", "OP03-040", "OP06-086", "ST10-001", "OP06-116", "OP14-020"],
   "restricted": [],

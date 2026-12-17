@@ -1,5 +1,6 @@
 {
   "id": "TC-E02",
+  "block": "4",
   "name": "Strike Order",
   "kind": "event",
   "stats": {

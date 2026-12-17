@@ -1,5 +1,6 @@
 {
   "id": "TC-R12",
+  "block": "4",
   "name": "Watcher",
   "kind": "character",
   "stats": {

@@ -1,5 +1,6 @@
 {
   "id": "TC-E04",
+  "block": "4",
   "name": "Refocus",
   "kind": "event",
   "stats": {

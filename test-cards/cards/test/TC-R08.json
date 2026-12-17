@@ -1,5 +1,6 @@
 {
   "id": "TC-R08",
+  "block": "4",
   "name": "Snare",
   "kind": "character",
   "stats": {

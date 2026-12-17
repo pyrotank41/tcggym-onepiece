@@ -1,5 +1,6 @@
 {
   "id": "TC-R16",
+  "block": "4",
   "name": "Standard Bearer",
   "kind": "character",
   "stats": {

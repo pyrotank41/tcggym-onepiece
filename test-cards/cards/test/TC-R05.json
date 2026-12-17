@@ -1,5 +1,6 @@
 {
   "id": "TC-R05",
+  "block": "4",
   "name": "Reaper",
   "kind": "character",
   "stats": {

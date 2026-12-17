@@ -1,5 +1,6 @@
 {
   "id": "TC-E03",
+  "block": "4",
   "name": "Smoke Screen",
   "kind": "event",
   "stats": {

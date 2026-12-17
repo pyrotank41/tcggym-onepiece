@@ -1,5 +1,6 @@
 {
   "id": "TC-R03",
+  "block": "4",
   "name": "Dash Runner",
   "kind": "character",
   "stats": {

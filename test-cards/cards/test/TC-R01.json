@@ -1,5 +1,6 @@
 {
   "id": "TC-R01",
+  "block": "4",
   "name": "Dockhand",
   "kind": "character",
   "stats": {

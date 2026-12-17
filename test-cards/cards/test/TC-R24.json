@@ -1,5 +1,6 @@
 {
   "id": "TC-R24",
+  "block": "4",
   "name": "Giant",
   "kind": "character",
   "stats": {

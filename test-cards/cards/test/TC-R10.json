@@ -1,5 +1,6 @@
 {
   "id": "TC-R10",
+  "block": "4",
   "name": "Ironclad",
   "kind": "character",
   "stats": {

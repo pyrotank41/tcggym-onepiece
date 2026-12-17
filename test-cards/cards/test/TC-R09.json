@@ -1,5 +1,6 @@
 {
   "id": "TC-R09",
+  "block": "4",
   "name": "Quartermaster",
   "kind": "character",
   "stats": {

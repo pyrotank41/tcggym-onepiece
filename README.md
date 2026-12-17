@@ -1,6 +1,6 @@
 # One Piece Card Game rules
 
-This is TCGgym's unofficial rule set, version **0.1.0**. The rules are written in our own words and verified by [Karan Kochar](https://karankochar.dev) against the [Comprehensive Rules](https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf), version 1.2.1. The [manifest](manifest.json) records the document hash. See [Sources and third-party notices](PROVENANCE.md) for the other references.
+This is TCGgym's unofficial rule set, version **0.1.1**. The rules are written in our own words and verified by [Karan Kochar](https://karankochar.dev) against the [Comprehensive Rules](https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf), version 1.2.1. The [manifest](manifest.json) records the document hash. See [Sources and third-party notices](PROVENANCE.md) for the other references.
 
 The [rule set](ruleset/ruleset.json) describes the table and legal plays. The [format](formats/cr-1.2.1.json) pins the rules document and contains no bans or restrictions. The [35 original test cards and two decks](test-cards/) exercise the engine. No published card catalog or pictures are included.
 
@@ -34,13 +34,17 @@ The [timing and visibility tests](https://github.com/pyrotank41/tcggym/blob/main
 ## Limits and practice choices
 
 - A printed Counter adds power to the current defender, including a Blocker after a redirect. The general Q&A (page 3, question 6) allows a wider choice of recipients. Counter Events use their own targeting rules. See the [Counter tests](https://github.com/pyrotank41/tcggym/blob/main/crates/tcggym-engine/src/tests_w2h.rs).
-- Use a dated Standard format to check bans. Check block eligibility and reprints separately.
+- Use the dated formats for rotation and bans. Check event-specific entry and release-date restrictions separately.
 - To bound a practice game, the pack caps actions at 400 per turn and sets a 200-turn limit with Life as the tiebreak. The engine can also stop a loop at its effect-step limit.
-- Passing these scenarios doesn't establish how every card interaction works. Version 0.1.0 is early. If a ruling looks wrong, [report the turn](https://github.com/pyrotank41/tcggym-onepiece/issues) with the rule set version, cards, choices and expected result.
+- Passing these scenarios doesn't establish how every card interaction works. Version 0.1.1 is early. If a ruling looks wrong, [report the turn](https://github.com/pyrotank41/tcggym-onepiece/issues) with the rule set version, cards, choices and expected result.
 
 ## Formats and releases
 
-[October 12](formats/standard-2026-10-12.json) and [November 27](formats/standard-2026-11-27.json) are complete snapshots of the English restrictions. See [sources and rotation limits](PROVENANCE.md). Each file names the first day it applies. The app selects the newest snapshot in force on the day a match starts. The rules document reference stays separate.
+**Standard Regulation** is the default. The [November 27, 2026 list](formats/standard-2026-11-27.json) and [October 12 list](formats/standard-2026-10-12.json) allow blocks 2–5 and X. The [April 2027 rotation](formats/standard-2027-04-01.json) moves to blocks 3–6 and X. It carries forward the latest published restrictions until the publisher announces a change.
+
+**[Extra Regulation](formats/extra-2026-11-27.json)** allows every block. The same bans, pair limits and copy limits apply. Extra Grand Battle is an event played under this format.
+
+Dates are inclusive. The importer uses [block assignments](ruleset/blocks.json) to recognize older printings with updated eligibility. See [sources](PROVENANCE.md) and [event ideas](ROADMAP/BACKLOG.md).
 
 TCGgym includes this game for offline play. The original cards here are examples. The separate private Add One Piece download supplies published card data and pictures.
 

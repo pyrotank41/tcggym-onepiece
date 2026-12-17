@@ -1,5 +1,6 @@
 {
   "id": "TC-DON",
+  "block": "X",
   "name": "Test DON",
   "kind": "don",
   "stats": {},

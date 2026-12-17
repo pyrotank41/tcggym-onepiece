@@ -1,5 +1,6 @@
 {
   "id": "TC-S01",
+  "block": "4",
   "name": "Banner Hall",
   "kind": "stage",
   "stats": {

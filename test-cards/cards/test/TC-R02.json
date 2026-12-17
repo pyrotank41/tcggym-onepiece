@@ -1,5 +1,6 @@
 {
   "id": "TC-R02",
+  "block": "4",
   "name": "Bulwark",
   "kind": "character",
   "stats": {
