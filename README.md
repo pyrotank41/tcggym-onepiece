@@ -48,6 +48,8 @@ Dates are inclusive. The importer uses [block assignments](ruleset/blocks.json) 
 
 TCGgym includes this game for offline play. The original cards here are examples. The separate private Add One Piece download supplies published card data and pictures.
 
+**Preview cards (beta)** is an opt-in channel for cards the publisher has officially revealed but not released yet. It carries the stable rules plus a **Preview** format: the current Standard with preview cards allowed. Preview cards are never legal in Standard or Extra Regulation. See [release instructions](RELEASING.md#beta-channel-preview-cards).
+
 Run `./validate.sh /path/to/tcggym` to check this working copy against the pinned engine. See [release instructions](RELEASING.md) and the [pack reference](https://github.com/pyrotank41/tcggym/blob/main/docs/FORMAT_V0.md).
 
 [GNU AGPL version 3 or later](LICENSE). Unofficial; not affiliated with any card game publisher.

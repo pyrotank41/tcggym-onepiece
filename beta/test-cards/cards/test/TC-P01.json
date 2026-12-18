@@ -1,0 +1,20 @@
+{
+  "id": "TC-P01",
+  "block": "4",
+  "status": "preview",
+  "name": "Lookout Recruit",
+  "kind": "character",
+  "stats": {
+    "cost": 2,
+    "power": 3000,
+    "counter": 1000
+  },
+  "colors": [
+    "red"
+  ],
+  "traits": [
+    "Crew"
+  ],
+  "text": "Invented preview card for testing the beta channel.",
+  "verified": null
+}

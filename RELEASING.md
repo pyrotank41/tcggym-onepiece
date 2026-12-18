@@ -5,3 +5,22 @@
 3. Run `./release.py` to prepare the tar and SHA-256 under dist. Keep the printed `bundled_sha256` digest for the app pin. Git archives the committed tree, including its commit ID. Never move a tag or change an existing release.
 4. On the authorized signing computer put TCGgym’s node_modules/.bin on PATH. Use the desktop release process to supply TAURI_SIGNING_PRIVATE_KEY_PATH and the password through protected environment variables. Never store them here. Run `./release.py --sign --notes "Ban list updated 2026-11-27"`. The Tauri signer signs the exact JSON bytes, including the archive digest, URL, game ID, minimum engine and notes. TCGgym pins the same public key used for app updates. Check the result against that key before publishing.
 5. After approval, tag the tested commit and upload the tar, .sha256 and onepiece.json to that version’s GitHub release. Keep every version available. The latest release serves the same onepiece.json for automatic checks. Test from a clean install and an older save. Update the desktop build pin separately when the next app should ship these bytes.
+
+# Beta channel: preview cards
+
+The beta channel lets players try cards the publisher has officially revealed but not released yet, and lets us check the engine plays them correctly before release. Beta is a superset of stable. Players opt in with **Preview cards (beta)** in the app's update settings. Everyone else stays on stable.
+
+- `beta/channel.json` holds the beta `pack_version` and `min_engine`. Use the next stable version with a `-beta.N` suffix, for example `0.1.2-beta.1` after `0.1.1`. Raise `N` for each beta. Use at least the first engine that reads preview cards (0.2.0).
+- `./release.py --channel beta` archives the stable files, adds a **Preview** format (`formats/preview-<date>.json`) for every dated Standard with the same blocks, bans and pairs plus `"allow_preview": true`, and adds the files under `beta/` at their stable paths. Preview test cards live under `beta/test-cards/` and must carry `"status": "preview"`. A file under `beta/` may also replace a stable file, such as `ruleset/blocks.json` for a new set prefix. The script prints each replacement.
+- Stable releases refuse any card with a status and any Preview format. Preview cards are never legal in Standard or Extra Regulation. The engine rejects them there with the reason.
+- Never put published card text or pictures here, preview cards included. Real preview cards go through the private card download with `"status": "preview"` on each row. The app shows them only with beta rules.
+
+To publish a beta, follow steps 1–4 above with `--channel beta`, for example `./release.py --channel beta --sign --notes "Preview cards from the next starter decks"`. The signer and key are the same as for stable. The script writes `dist/onepiece-beta.json` and `dist/v<version>/onepiece.json` (identical). Check the candidate with TCGgym's `verify_release_candidate` test. After approval, create a GitHub **pre-release** tagged `v<version>` with the tar, .sha256 and `onepiece.json` from `dist/v<version>/`, so rooms can request that exact version. Then replace the `onepiece-beta.json` asset on the release tagged `beta`, which serves the beta feed. Create that release once and never move its tag. Pre-releases never become GitHub's latest release, so stable players never see them.
+
+## Promote preview → official
+
+When the publisher releases a card, it moves into stable without the preview status. The card number stays the same, so the official version replaces the preview one automatically on the next update.
+
+1. Test cards here: run `./release.py --promote TC-P01` (one or more numbers). It moves each card from `beta/test-cards/` to `test-cards/`, removes `"status"` and stages the change. Real cards: remove `"status": "preview"` from their rows in the private card facts and build the next card release.
+2. Publish the next stable release (bump `pack_version`, steps 1–5). Move any new set prefix from `beta/ruleset/blocks.json` into `ruleset/blocks.json`.
+3. If previews remain, set `beta/channel.json` to a beta of the following version (for example `0.1.3-beta.1` after `0.1.2`) and publish it. A beta always sorts below its own stable version, so players on beta move to the newer of the two. Without a newer beta, beta players simply get the stable release.
