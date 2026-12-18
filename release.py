@@ -75,6 +75,12 @@ if args.channel == "stable":
     with tarfile.open(fileobj=io.BytesIO(data)) as tar:
         if any(member.name.startswith("formats/preview-") for member in tar):
             parser.error("The Preview format belongs to beta releases only.")
+    with tarfile.open(fileobj=io.BytesIO(data)) as tar:
+        for member in tar:
+            if member.isfile() and member.name.startswith("formats/"):
+                fmt = json.loads(tar.extractfile(member).read())
+                if fmt.get("beta") or fmt.get("resource_variants"):
+                    parser.error(f"{member.name} is a beta format: beta formats belong to beta releases only.")
 else:
     channel = json.loads(Path("beta/channel.json").read_text())
     v, min_engine = channel["pack_version"], channel["min_engine"]
@@ -92,8 +98,10 @@ else:
                 files[member.name] = tar.extractfile(member).read()
                 mtime = member.mtime
     files["manifest.json"] = (json.dumps(m, indent=2, ensure_ascii=False) + "\n").encode()
-    # Preview = each dated Standard (same blocks, bans and pairs) plus preview cards.
-    for name in sorted(files):
+    with tarfile.open(fileobj=io.BytesIO(overlay)) as tar:
+        previews = any(member.isfile() and member.name.startswith("beta/test-cards/cards/") for member in tar)
+    # Preview = each dated Standard (same blocks, bans and pairs) plus preview cards, only while there are preview cards.
+    for name in sorted(files) if previews else []:
         hit = re.fullmatch(r"formats/standard-(\d{4}-\d\d-\d\d)\.json", name)
         if hit:
             fmt = json.loads(files[name])
@@ -111,6 +119,18 @@ else:
                 parser.error(f"{name} is already a released card: promote or remove the preview copy.")
             if name in files:
                 print("beta replaces", name)
+            if name.startswith("formats/"):
+                fmt = json.loads(body)
+                if not fmt.get("beta") and not fmt.get("allow_preview"):
+                    parser.error(f"{member.name} needs \"beta\": true: a format of the beta channel is a test format.")
+                # An event format dated like a Standard list keeps that list's card pool, bans and pairs.
+                dated = re.fullmatch(r"formats/.+-(\d{4}-\d\d-\d\d)\.json", name)
+                standard = dated and files.get(f"formats/standard-{dated[1]}.json")
+                if standard:
+                    std = json.loads(standard)
+                    for key in ["legal_blocks", "banned", "banned_pairs", "restricted", "effective_on"]:
+                        if fmt.get(key) != std.get(key):
+                            parser.error(f"{member.name}: `{key}` differs from formats/standard-{dated[1]}.json; copy it again.")
             files[name] = body
     out = io.BytesIO()
     with tarfile.open(fileobj=out, mode="w", format=tarfile.GNU_FORMAT) as tar:

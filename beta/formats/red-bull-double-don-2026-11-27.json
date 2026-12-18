@@ -1,0 +1,85 @@
+{
+  "id": "red-bull-double-don-2026-11-27",
+  "name": "Red Bull Double DON!! (beta)",
+  "version": "2026-12-18",
+  "effective_on": "2026-11-27",
+  "beta": true,
+  "legal_blocks": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "X"
+  ],
+  "rotated_on": {
+    "1": "2026-04-01"
+  },
+  "partial_catalog": true,
+  "banned": [
+    "OP06-047",
+    "OP03-040",
+    "OP06-086",
+    "ST10-001",
+    "OP06-116",
+    "OP14-020"
+  ],
+  "restricted": [],
+  "banned_pairs": [
+    {
+      "cards": [
+        "OP07-115",
+        "EB04-058"
+      ],
+      "from": "2026-04-10"
+    },
+    {
+      "cards": [
+        "OP11-040",
+        "OP11-067"
+      ],
+      "from": "2025-08-30"
+    },
+    {
+      "cards": [
+        "OP11-040",
+        "OP08-069"
+      ],
+      "from": "2025-08-30"
+    },
+    {
+      "cards": [
+        "EB05-001",
+        "OP13-001"
+      ],
+      "from": "2026-11-27"
+    },
+    {
+      "cards": [
+        "EB05-001",
+        "OP01-002"
+      ],
+      "from": "2026-11-27"
+    }
+  ],
+  "rules_version": "1.2.1",
+  "rules_sha256": "4709b6327b396ffa3cff9f773adfa560d4be66a3162aa4176b4523a552161bd0",
+  "resource_variants": [
+    {
+      "id": "DOUBLE-DON",
+      "name": "Double DON!!",
+      "kind": "don",
+      "copies": 1,
+      "attach_bonus": 2000,
+      "first": true,
+      "text": "Event DON!! card. When given to your Leader or a Character, it adds 2000 power during your turn instead of 1000. It is one DON!! card for costs, conditions and counts."
+    }
+  ],
+  "notes": [
+    "Event rules (Red Bull Double DON!! 2026 Official Rules, Attachment A): your DON!! deck has 9 DON!! cards and 1 Double DON!!. The Double gives +2000 power during your turn instead of +1000.",
+    "The Double DON!! is always the first DON!! placed from your DON!! deck into your cost area, and it has its own spot in the cost area.",
+    "It counts as one DON!!: it pays 1 toward a cost, one Double does not meet [DON!! x2], and it counts as one card for DON!! -X. Effects that rest, set active, give or return DON!! can choose it.",
+    "PROVISIONAL: if the Double DON!! returns to your DON!! deck, it is again the next DON!! you receive.",
+    "PROVISIONAL: the card pool, bans and pairs follow Standard Regulation (November 27, 2026 list).",
+    "PROVISIONAL: when a rule rests, sets active, gives or returns DON!! without naming which, you choose whether the Double is one of them."
+  ]
+}

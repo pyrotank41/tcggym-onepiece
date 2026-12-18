@@ -48,7 +48,9 @@ Dates are inclusive. The importer uses [block assignments](ruleset/blocks.json) 
 
 TCGgym includes this game for offline play. The original cards here are examples. The published card data (numbers, names, text, stats and engine definitions) lives in the separate [card data repository](https://github.com/pyrotank41/tcggym-onepiece-cards), which TCGgym installs and updates automatically. Card pictures are a separate download after signing in.
 
-**Preview cards (beta)** is an opt-in channel for cards the publisher has officially revealed but not released yet. It carries the stable rules plus a **Preview** format: the current Standard with preview cards allowed. Preview cards are never legal in Standard or Extra Regulation. See [release instructions](RELEASING.md#beta-channel-preview-cards).
+**Beta rules** is an opt-in channel for test formats. Players choose it in the app's update settings. It carries the stable rules plus formats that are still being checked. Beta formats are never Standard or Extra Regulation and never used for ranked play. When preview cards are present, it also carries a **Preview** format: the current Standard with preview cards allowed. See [release instructions](RELEASING.md#beta-channel).
+
+**[Red Bull Double DON!! (beta)](beta/formats/red-bull-double-don-2026-11-27.json)** follows the organizer's [event rules](PROVENANCE.md#red-bull-double-don). The format replaces one of each deck's ten DON!! cards with a **Double DON!!**. It gives +2,000 power during its owner's turn instead of +1,000. It is the first DON!! each player receives and has its own spot in the cost area. For costs, conditions and counts it is one DON!! card. Players choose whether it is the DON!! they pay with, set active, give or return. The card pool is Standard Regulation. The format notes mark the provisional readings. It needs TCGgym 0.2.3 or later.
 
 Run `./validate.sh /path/to/tcggym` to check this working copy against the pinned engine. See [release instructions](RELEASING.md) and the [pack reference](https://github.com/pyrotank41/tcggym/blob/main/docs/FORMAT_V0.md).
 
